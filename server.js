@@ -40,6 +40,14 @@ async function start() {
     process.exit(1);
   }
 
+  // Temporary check: never prints the password
+  try {
+    const u = new URL(process.env.MONGODB_URI);
+    console.log('DB user:', u.username, '| host:', u.host, '| password length:', u.password.length);
+  } catch {
+    console.log('MONGODB_URI is not a valid address');
+  }
+
   await mongoose.connect(process.env.MONGODB_URI);
   console.log('Connected to MongoDB');
 
