@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" type="image/jpeg" href="/logo.jpg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Siita Nest — Mother's Love Home &amp; School</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -36,7 +37,7 @@
   <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
       <a href="#" class="flex items-center gap-2.5">
-        <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brandBlue text-white font-bold">SN</span>
+        <img src="/logo.jpg" alt="Siita Nest Mother's Love Home logo" class="h-16 w-16 shrink-0 object-contain" />
         <div>
           <div class="font-bold text-brandDark leading-tight">SIITA NEST</div>
           <div class="text-[11px] text-slate-500">Mother's Love Home &amp; School</div>
@@ -500,6 +501,7 @@
     };
 
     window.deletePillar = async (id) => {
+      if (!confirm('Delete this programme? This cannot be undone.')) return;
       await fetch(`/api/pillars/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${adminToken}` },
@@ -541,21 +543,53 @@
       }
     });
 
+    let showArchived = false;
+
     async function loadAdminSubmissions() {
+      const panel = document.getElementById('submissionsPanel');
       const res = await fetch('/api/submissions', {
         headers: { Authorization: `Bearer ${adminToken}` },
       });
-      if (res.status === 401) return;
+      if (!res.ok) {
+        panel.innerHTML = '<p class="text-sm text-red-600">Could not load messages. Sign out and log in again.</p>';
+        return;
+      }
       const items = await res.json();
-      const panel = document.getElementById('submissionsPanel');
-      panel.innerHTML = items.length ? items.map((s) => `
+      const fresh = items.filter((s) => s.status === 'new').length;
+      document.getElementById('tabSubmissions').textContent = fresh ? `Submissions (${fresh} new)` : 'Submissions';
+      const shown = items.filter((s) => (s.status === 'archived') === showArchived);
+      const button = (id, status, label) =>
+        `<button type="button" data-id="${id}" data-status="${status}" class="px-2.5 py-1 text-xs border rounded">${label}</button>`;
+      panel.innerHTML = `<button type="button" data-toggle class="text-sm text-brandBlue underline">${showArchived ? 'Back to inbox' : 'Show archived'}</button>` +
+        (shown.length ? shown.map((s) => `
         <div class="p-3 border rounded-lg text-sm">
-          <div class="font-semibold">${escapeHtml(s.type.toUpperCase())} · ${escapeHtml(s.email)} <span class="text-xs text-slate-500">(${s.status})</span></div>
+          <div class="font-semibold">${escapeHtml(s.type.toUpperCase())} · ${escapeHtml(s.email)} <span class="text-xs text-slate-500">(${s.status} · ${new Date(s.createdAt).toLocaleDateString('en-GB')})</span></div>
           <div class="text-slate-600">${escapeHtml(s.name)} ${s.organization ? '· ' + escapeHtml(s.organization) : ''}</div>
           ${s.message ? `<div class="text-xs text-slate-500 mt-1">${escapeHtml(s.message)}</div>` : ''}
+          <div class="flex flex-wrap gap-2 mt-2">
+            <a href="mailto:${encodeURIComponent(s.email).replace('%40', '@')}?subject=${encodeURIComponent('Your message to Siita Nest')}" class="px-2.5 py-1 text-xs border rounded text-brandBlue">Reply by email</a>
+            ${s.status === 'new' ? button(s._id, 'reviewed', 'Mark reviewed') : ''}
+            ${s.status === 'archived' ? button(s._id, 'reviewed', 'Restore') : button(s._id, 'archived', 'Archive')}
+          </div>
         </div>
-      `).join('') : '<p class="text-sm text-slate-500">No submissions yet.</p>';
+      `).join('') : '<p class="text-sm text-slate-500">Nothing here.</p>');
     }
+
+    document.getElementById('submissionsPanel').addEventListener('click', async (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      if ('toggle' in btn.dataset) {
+        showArchived = !showArchived;
+      } else {
+        const res = await fetch(`/api/submissions/${btn.dataset.id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${adminToken}` },
+          body: JSON.stringify({ status: btn.dataset.status }),
+        });
+        if (!res.ok) return alert('Could not update the message. Try logging in again.');
+      }
+      loadAdminSubmissions();
+    });
 
     loadPublicPillars();
   </script>
