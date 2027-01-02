@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siita Nest — Mother's Love Home &amp; School</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBlue: '#1565C0',
+            brandDark: '#0B2545',
+            brandLight: '#EEF5FC',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+  <!-- Top Utility Bar -->
+  <div class="bg-brandBlue text-white text-xs">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-4">
+        <span>Wanyange Hill, Jinja, Uganda</span>
+        <span>siita.nest.school@gmail.com</span>
+        <span>+256 784 005 343</span>
+      </div>
+      <button id="openAdminBtn" class="underline hover:text-blue-100 font-medium">Admin Portal</button>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brandBlue text-white font-bold">SN</span>
+        <div>
+          <div class="font-bold text-brandDark leading-tight">SIITA NEST</div>
+          <div class="text-[11px] text-slate-500">Mother's Love Home &amp; School</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
+        <a href="#pillars" class="hover:text-brandBlue">Core Pillars</a>
+        <a href="#school" class="hover:text-brandBlue">Nursery–P.7 School</a>
+        <a href="#get-involved" class="hover:text-brandBlue">Partner &amp; Volunteer</a>
+        <a href="#stories" class="hover:text-brandBlue">Stories</a>
+        <a href="#news" class="hover:text-brandBlue">News</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button data-open-modal="partner" class="px-4 py-2 rounded-md bg-brandBlue text-white text-sm font-semibold hover:bg-blue-800">
+          Partner With Us
+        </button>
+        <button data-open-modal="volunteer" class="px-4 py-2 rounded-md border border-brandBlue text-brandBlue text-sm font-semibold hover:bg-brandLight">
+          Volunteer
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative bg-gradient-to-r from-brandDark via-brandBlue to-blue-600 text-white">
+    <div class="max-w-7xl mx-auto px-4 py-20 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs uppercase tracking-wider">
+          Welcome to Siita Nest · Jinja, Uganda
+        </span>
+        <h1 class="text-4xl sm:text-5xl font-bold leading-tight">
+          Giving Every Child a Place to Belong, Learn, and Thrive
+        </h1>
+        <p class="text-blue-100 text-lg max-w-2xl">
+          Providing a loving home, our owned Nursery–P.7 school, and community-rooted care through partnerships and volunteering.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button data-open-modal="partner" class="px-6 py-3 rounded-md bg-white text-brandDark font-semibold hover:bg-blue-50">
+            Partner With Us
+          </button>
+          <button data-open-modal="volunteer" class="px-6 py-3 rounded-md border border-white/70 text-white font-semibold hover:bg-white/10">
+            Become a Volunteer
+          </button>
+        </div>
+      </div>
+      <div class="lg:col-span-5">
+        <img
+          src="https://placehold.co/640x440/1565C0/FFFFFF?text=Siita+Nest+Students+%26+Staff"
+          alt="Siita Nest students and staff"
+          class="w-full rounded-xl shadow-xl object-cover border border-white/20"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <section class="max-w-6xl mx-auto px-4 -mt-8 relative z-10">
+    <div class="bg-white rounded-xl shadow-md border border-slate-100 grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-100 text-center">
+      <div class="p-5"><div class="text-2xl font-bold text-brandBlue">70+</div><div class="text-xs text-slate-600 mt-1">Children in Home</div></div>
+      <div class="p-5"><div class="text-2xl font-bold text-brandBlue">230+</div><div class="text-xs text-slate-600 mt-1">Foster Children</div></div>
+      <div class="p-5"><div class="text-2xl font-bold text-brandBlue">320+</div><div class="text-xs text-slate-600 mt-1">Nursery–P.7 Students</div></div>
+      <div class="p-5"><div class="text-2xl font-bold text-brandBlue">15+</div><div class="text-xs text-slate-600 mt-1">Years of Care</div></div>
+    </div>
+  </section>
+
+  <!-- Dynamic Core Pillars (MongoDB) -->
+  <section id="pillars" class="max-w-7xl mx-auto px-4 py-16">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h2 class="text-3xl font-bold text-brandDark">Our Core Pillars of Impact</h2>
+      <p class="text-slate-600 mt-2">Managed live from the Siita Nest Admin Portal and stored in MongoDB.</p>
+    </div>
+    <div id="pillarsGrid" class="grid md:grid-cols-3 gap-6">
+      <p class="text-slate-500 col-span-full text-center">Loading pillars...</p>
+    </div>
+  </section>
+
+  <!-- Owned School Spotlight (Nursery - P.7) -->
+  <section id="school" class="bg-brandLight py-16">
+    <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6">
+        <img
+          src="https://placehold.co/700x460/0B2545/FFFFFF?text=Siita+Nest+Nursery+%26+Primary+School+(N-P.7)"
+          alt="Siita Nest Nursery to Primary Seven school"
+          class="w-full rounded-xl shadow object-cover"
+        />
+      </div>
+      <div class="lg:col-span-6 space-y-4">
+        <span class="text-xs font-semibold uppercase tracking-wider text-brandBlue">Owned &amp; Operated On-Site</span>
+        <h2 class="text-3xl font-bold text-brandDark">Siita Nest Nursery &amp; Primary School (Nursery – P.7)</h2>
+        <p class="text-slate-700">
+          Located in Wanyange Hill, Jinja, our school is owned and run directly by Siita Nest—educating resident children and surrounding community learners through Primary Seven and PLE preparation.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button data-open-modal="admissions" class="px-5 py-2.5 rounded-md bg-brandBlue text-white font-semibold hover:bg-blue-800">
+            Admissions &amp; School Info
+          </button>
+          <button data-open-modal="volunteer" class="px-5 py-2.5 rounded-md border border-brandBlue text-brandBlue font-semibold hover:bg-white">
+            Volunteer at the School
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner & Volunteer Split -->
+  <section id="get-involved" class="max-w-7xl mx-auto px-4 py-16 grid lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-6 space-y-4">
+      <span class="text-xs font-semibold uppercase tracking-wider text-brandBlue">Partner &amp; Volunteer With Us</span>
+      <h2 class="text-3xl font-bold text-brandDark">Collaborate With Siita Nest</h2>
+      <p class="text-slate-600">
+        Schools, NGOs, medical teams, and skilled volunteers partner with us for classroom support, vocational workshops, and community outreach.
+      </p>
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <button data-open-modal="partner" class="px-5 py-2.5 rounded-md bg-brandBlue text-white font-semibold hover:bg-blue-800">
+          Become a Partner
+        </button>
+        <button data-open-modal="volunteer" class="px-5 py-2.5 rounded-md border border-brandBlue text-brandBlue font-semibold hover:bg-brandLight">
+          Apply to Volunteer
+        </button>
+      </div>
+      <p class="pt-1">
+        <button data-open-modal="support" class="text-xs text-slate-500 underline hover:text-slate-700">
+          Looking to donate? Support our work
+        </button>
+      </p>
+    </div>
+    <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+      <img src="https://placehold.co/400x320/1565C0/FFFFFF?text=Classroom+Volunteers" alt="Volunteers teaching" class="rounded-xl object-cover w-full h-64" />
+      <img src="https://placehold.co/400x320/0B2545/FFFFFF?text=Vocational+Mentorship" alt="Vocational mentorship" class="rounded-xl object-cover w-full h-64" />
+    </div>
+  </section>
+
+  <!-- Stories & News -->
+  <section id="stories" class="bg-slate-50 py-14">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-brandDark mb-6">Stories of Hope</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-5 rounded-xl border border-slate-200">
+          <h3 class="font-semibold text-brandDark">Grace · Tailoring Graduate</h3>
+          <p class="text-sm text-slate-600 mt-2">"Siita Nest gave me practical skills, mentorship, and confidence to run my own work."</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200">
+          <h3 class="font-semibold text-brandDark">David · Primary Learner</h3>
+          <p class="text-sm text-slate-600 mt-2">"Teachers and house parents check on our studies and wellbeing every day."</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200">
+          <h3 class="font-semibold text-brandDark">Samuel · Community Mentor</h3>
+          <p class="text-sm text-slate-600 mt-2">"Partnering with local youth leaders keeps our outreach grounded in Jinja."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="max-w-7xl mx-auto px-4 py-14">
+    <h2 class="text-2xl font-bold text-brandDark mb-6">Latest News &amp; Community Events</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="p-5 rounded-xl border border-slate-200">
+        <div class="text-xs text-brandBlue font-semibold">Academic Milestone</div>
+        <h3 class="font-semibold text-brandDark mt-1">P.7 Candidate Preparation &amp; Mentorship</h3>
+        <p class="text-sm text-slate-600 mt-2">Termly review clinics and reading clubs at Wanyange Hill.</p>
+      </article>
+      <article class="p-5 rounded-xl border border-slate-200">
+        <div class="text-xs text-brandBlue font-semibold">Outreach</div>
+        <h3 class="font-semibold text-brandDark mt-1">Jinja Health &amp; Nutrition Screening</h3>
+        <p class="text-sm text-slate-600 mt-2">Collaborative wellness checks with visiting clinicians.</p>
+      </article>
+      <article class="p-5 rounded-xl border border-slate-200">
+        <div class="text-xs text-brandBlue font-semibold">Partnerships</div>
+        <h3 class="font-semibold text-brandDark mt-1">Volunteer Cohort Applications Open</h3>
+        <p class="text-sm text-slate-600 mt-2">Short- and long-term placements for educators and tradespeople.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-brandDark text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="font-bold text-lg">SIITA NEST</div>
+        <p class="text-blue-200 mt-2">Wanyange Hill, Jinja, Uganda · P.O. Box 204</p>
+        <p class="text-blue-200 mt-1">siita.nest.school@gmail.com</p>
+        <button data-open-modal="support" class="mt-4 text-xs text-blue-300 underline hover:text-white">
+          Support / Donate
+        </button>
+      </div>
+      <div>
+        <div class="font-semibold mb-2">Newsletter</div>
+        <form id="newsletterForm" class="flex gap-2">
+          <input type="email" required placeholder="Your email" class="w-full rounded-md px-3 py-2 text-slate-900 text-sm" />
+          <button class="px-4 py-2 rounded-md bg-brandBlue font-semibold hover:bg-blue-600">Join</button>
+        </form>
+        <p id="newsletterMsg" class="text-xs text-blue-200 mt-2"></p>
+      </div>
+      <div class="text-blue-200 md:text-right self-end">
+        &copy; <span id="year"></span> Siita Nest. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Submission Modal -->
+  <div id="submissionModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modalTitle" class="text-lg font-bold text-brandDark">Get Involved</h3>
+        <button id="closeModalBtn" class="text-slate-500 hover:text-slate-800 text-xl">&times;</button>
+      </div>
+      <form id="submissionForm" class="space-y-3">
+        <input type="hidden" id="subType" value="partner" />
+        <input type="text" id="subName" required placeholder="Full name" class="w-full border rounded-md px-3 py-2 text-sm" />
+        <input type="email" id="subEmail" required placeholder="Email address" class="w-full border rounded-md px-3 py-2 text-sm" />
+        <input type="text" id="subOrg" placeholder="Organization / School (optional)" class="w-full border rounded-md px-3 py-2 text-sm" />
+        <textarea id="subMessage" rows="3" placeholder="How would you like to collaborate?" class="w-full border rounded-md px-3 py-2 text-sm"></textarea>
+        <button type="submit" class="w-full py-2.5 rounded-md bg-brandBlue text-white font-semibold hover:bg-blue-800">
+          Submit
+        </button>
+      </form>
+      <p id="submissionStatus" class="text-sm text-emerald-700"></p>
+    </div>
+  </div>
+
+  <!-- Admin Portal Modal (MongoDB Auth + Pillars + Submissions) -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-xl max-w-4xl w-full p-6 space-y-6 my-8">
+      <div class="flex items-center justify-between border-b pb-3">
+        <div>
+          <h3 class="text-xl font-bold text-brandDark">Siita Nest Admin Portal</h3>
+          <p class="text-xs text-slate-500">Authenticated with JWT · Stored in MongoDB</p>
+        </div>
+        <button id="closeAdminBtn" class="text-slate-500 hover:text-slate-800 text-2xl">&times;</button>
+      </div>
+
+      <!-- Login View -->
+      <form id="adminLoginForm" class="max-w-sm space-y-3">
+        <input type="email" id="adminEmail" required placeholder="Admin email" class="w-full border rounded-md px-3 py-2 text-sm" />
+        <input type="password" id="adminPassword" required placeholder="Password" class="w-full border rounded-md px-3 py-2 text-sm" />
+        <button type="submit" class="w-full py-2.5 rounded-md bg-brandBlue text-white font-semibold hover:bg-blue-800">
+          Sign In
+        </button>
+        <p id="adminLoginError" class="text-sm text-red-600"></p>
+      </form>
+
+      <!-- Authenticated Workspace -->
+      <div id="adminWorkspace" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-2">
+            <button id="tabPillars" class="px-4 py-1.5 rounded-md bg-brandBlue text-white text-sm font-medium">Core Pillars</button>
+            <button id="tabSubmissions" class="px-4 py-1.5 rounded-md border border-slate-300 text-slate-700 text-sm font-medium">Submissions</button>
+          </div>
+          <button id="adminLogoutBtn" class="text-sm text-red-600 hover:underline">Sign Out</button>
+        </div>
+
+        <div id="pillarsPanel" class="space-y-4">
+          <form id="pillarForm" class="grid sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-lg border">
+            <input type="hidden" id="pillarId" />
+            <input type="text" id="pillarTitle" required placeholder="Pillar title" class="border rounded-md px-3 py-2 text-sm" />
+            <select id="pillarIcon" class="border rounded-md px-3 py-2 text-sm">
+              <option value="home">Home</option>
+              <option value="wrench">Vocational / Trades</option>
+              <option value="heart">Community / Care</option>
+              <option value="sprout">Agriculture</option>
+              <option value="book">Spiritual / Discipleship</option>
+              <option value="graduation">Education</option>
+            </select>
+            <input type="number" id="pillarOrder" value="1" placeholder="Order" class="border rounded-md px-3 py-2 text-sm" />
+            <label class="flex items-center gap-2 text-sm px-2">
+              <input type="checkbox" id="pillarPublished" checked /> Published on homepage
+            </label>
+            <textarea id="pillarDesc" required rows="2" placeholder="Short description" class="sm:col-span-2 border rounded-md px-3 py-2 text-sm"></textarea>
+            <div class="sm:col-span-2 flex gap-2">
+              <button type="submit" class="px-4 py-2 rounded-md bg-brandBlue text-white text-sm font-semibold">Save Pillar</button>
+              <button type="button" id="cancelPillarEdit" class="px-4 py-2 rounded-md border text-sm">Clear</button>
+            </div>
+          </form>
+          <div id="adminPillarsList" class="space-y-2"></div>
+        </div>
+
+        <div id="submissionsPanel" class="hidden space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    let adminToken = sessionStorage.getItem('siita_admin_token') || '';
+
+    const modalTitles = {
+      partner: 'Partner With Siita Nest',
+      volunteer: 'Volunteer Application',
+      support: 'Support / Donate to Siita Nest',
+      admissions: 'Nursery–P.7 Admissions & School Inquiry',
+    };
+
+    const subModal = document.getElementById('submissionModal');
+    document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const type = btn.getAttribute('data-open-modal');
+        document.getElementById('subType').value = type;
+        document.getElementById('modalTitle').textContent = modalTitles[type] || 'Get Involved';
+        document.getElementById('submissionStatus').textContent = '';
+        subModal.classList.remove('hidden');
+        subModal.classList.add('flex');
+      });
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      subModal.classList.add('hidden');
+      subModal.classList.remove('flex');
+    });
+
+    document.getElementById('submissionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/submissions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: document.getElementById('subType').value,
+          name: document.getElementById('subName').value,
+          email: document.getElementById('subEmail').value,
+          organization: document.getElementById('subOrg').value,
+          message: document.getElementById('subMessage').value,
+        }),
+      });
+      const data = await res.json();
+      document.getElementById('submissionStatus').textContent = res.ok
+        ? 'Thank you — your inquiry has been saved.'
+        : (data.error || 'Submission failed.');
+      if (res.ok) e.target.reset();
+    });
+
+    document.getElementById('newsletterForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = e.target.querySelector('input').value;
+      const res = await fetch('/api/submissions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'newsletter', email }),
+      });
+      document.getElementById('newsletterMsg').textContent = res.ok
+        ? 'Subscribed.'
+        : 'Could not subscribe.';
+      if (res.ok) e.target.reset();
+    });
+
+    async function loadPublicPillars() {
+      const grid = document.getElementById('pillarsGrid');
+      try {
+        const res = await fetch('/api/pillars');
+        const pillars = await res.json();
+        if (!Array.isArray(pillars) || pillars.length === 0) {
+          grid.innerHTML = '<p class="text-slate-500 col-span-full text-center">No published pillars yet.</p>';
+          return;
+        }
+        grid.innerHTML = pillars.map((p) => `
+          <div class="p-6 rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div class="text-xs font-semibold uppercase tracking-wider text-brandBlue">${p.icon}</div>
+            <h3 class="text-lg font-bold text-brandDark mt-1">${escapeHtml(p.title)}</h3>
+            <p class="text-sm text-slate-600 mt-2">${escapeHtml(p.shortDescription)}</p>
+          </div>
+        `).join('');
+      } catch {
+        grid.innerHTML = '<p class="text-red-600 col-span-full text-center">Unable to load pillars from server.</p>';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      }[m]));
+    }
+
+    // Admin Modal
+    const adminModal = document.getElementById('adminModal');
+    document.getElementById('openAdminBtn').addEventListener('click', () => {
+      adminModal.classList.remove('hidden');
+      adminModal.classList.add('flex');
+      syncAdminView();
+    });
+    document.getElementById('closeAdminBtn').addEventListener('click', () => {
+      adminModal.classList.add('hidden');
+      adminModal.classList.remove('flex');
+    });
+
+    function syncAdminView() {
+      const loggedIn = Boolean(adminToken);
+      document.getElementById('adminLoginForm').classList.toggle('hidden', loggedIn);
+      document.getElementById('adminWorkspace').classList.toggle('hidden', !loggedIn);
+      if (loggedIn) {
+        loadAdminPillars();
+        loadAdminSubmissions();
+      }
+    }
+
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      document.getElementById('adminLoginError').textContent = '';
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: document.getElementById('adminEmail').value,
+          password: document.getElementById('adminPassword').value,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        document.getElementById('adminLoginError').textContent = data.error || 'Login failed.';
+        return;
+      }
+      adminToken = data.token;
+      sessionStorage.setItem('siita_admin_token', adminToken);
+      syncAdminView();
+    });
+
+    document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+      adminToken = '';
+      sessionStorage.removeItem('siita_admin_token');
+      syncAdminView();
+    });
+
+    document.getElementById('tabPillars').addEventListener('click', () => {
+      document.getElementById('pillarsPanel').classList.remove('hidden');
+      document.getElementById('submissionsPanel').classList.add('hidden');
+    });
+    document.getElementById('tabSubmissions').addEventListener('click', () => {
+      document.getElementById('submissionsPanel').classList.remove('hidden');
+      document.getElementById('pillarsPanel').classList.add('hidden');
+      loadAdminSubmissions();
+    });
+
+    async function loadAdminPillars() {
+      const res = await fetch('/api/pillars/all', {
+        headers: { Authorization: `Bearer ${adminToken}` },
+      });
+      if (res.status === 401) return;
+      const pillars = await res.json();
+      const list = document.getElementById('adminPillarsList');
+      list.innerHTML = pillars.map((p) => `
+        <div class="flex items-center justify-between gap-4 p-3 border rounded-lg">
+          <div>
+            <div class="font-semibold text-sm">${escapeHtml(p.title)} <span class="text-xs text-slate-500">(#${p.order} · ${p.published ? 'Published' : 'Draft'})</span></div>
+            <div class="text-xs text-slate-600">${escapeHtml(p.shortDescription)}</div>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="editPillar('${p._id}')" class="px-2.5 py-1 text-xs border rounded">Edit</button>
+            <button onclick="deletePillar('${p._id}')" class="px-2.5 py-1 text-xs border border-red-300 text-red-600 rounded">Delete</button>
+          </div>
+        </div>
+      `).join('');
+      window.__adminPillars = pillars;
+    }
+
+    window.editPillar = (id) => {
+      const p = (window.__adminPillars || []).find((item) => item._id === id);
+      if (!p) return;
+      document.getElementById('pillarId').value = p._id;
+      document.getElementById('pillarTitle').value = p.title;
+      document.getElementById('pillarIcon').value = p.icon;
+      document.getElementById('pillarOrder').value = p.order;
+      document.getElementById('pillarPublished').checked = p.published;
+      document.getElementById('pillarDesc').value = p.shortDescription;
+    };
+
+    window.deletePillar = async (id) => {
+      await fetch(`/api/pillars/${id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${adminToken}` },
+      });
+      await loadAdminPillars();
+      await loadPublicPillars();
+    };
+
+    document.getElementById('cancelPillarEdit').addEventListener('click', () => {
+      document.getElementById('pillarForm').reset();
+      document.getElementById('pillarId').value = '';
+    });
+
+    document.getElementById('pillarForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('pillarId').value;
+      const payload = {
+        title: document.getElementById('pillarTitle').value,
+        icon: document.getElementById('pillarIcon').value,
+        order: Number(document.getElementById('pillarOrder').value) || 0,
+        published: document.getElementById('pillarPublished').checked,
+        shortDescription: document.getElementById('pillarDesc').value,
+      };
+      const url = id ? `/api/pillars/${id}` : '/api/pillars';
+      const method = id ? 'PUT' : 'POST';
+      const res = await fetch(url, {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        e.target.reset();
+        document.getElementById('pillarId').value = '';
+        await loadAdminPillars();
+        await loadPublicPillars();
+      }
+    });
+
+    async function loadAdminSubmissions() {
+      const res = await fetch('/api/submissions', {
+        headers: { Authorization: `Bearer ${adminToken}` },
+      });
+      if (res.status === 401) return;
+      const items = await res.json();
+      const panel = document.getElementById('submissionsPanel');
+      panel.innerHTML = items.length ? items.map((s) => `
+        <div class="p-3 border rounded-lg text-sm">
+          <div class="font-semibold">${escapeHtml(s.type.toUpperCase())} · ${escapeHtml(s.email)} <span class="text-xs text-slate-500">(${s.status})</span></div>
+          <div class="text-slate-600">${escapeHtml(s.name)} ${s.organization ? '· ' + escapeHtml(s.organization) : ''}</div>
+          ${s.message ? `<div class="text-xs text-slate-500 mt-1">${escapeHtml(s.message)}</div>` : ''}
+        </div>
+      `).join('') : '<p class="text-sm text-slate-500">No submissions yet.</p>';
+    }
+
+    loadPublicPillars();
+  </script>
+</body>
+</html>
